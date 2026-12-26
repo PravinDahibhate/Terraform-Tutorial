@@ -1,43 +1,43 @@
-name: Terraform CI CD Pipeline for Deploying AWS Resources
-run-name: ${{ github.actor }} has triggered the pipeline
+# name: Terraform CI CD Pipeline for Deploying AWS Resources
+# run-name: ${{ github.actor }} has triggered the pipeline
 
-on:
-  push:
-    branches:
-      - 'main'
+# on:
+#   push:
+#     branches:
+#       - 'main'
 
-env:
-  AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY }}
-  AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-  AWS_DEFAULT_REGION: ap-south-1
+# env:
+#   AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY }}
+#   AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+#   AWS_DEFAULT_REGION: ap-south-1
 
-jobs:
-  build-infra:
-    name: terraform-ci-cd
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+# jobs:
+#   build-infra:
+#     name: terraform-ci-cd
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: Checkout
+#         uses: actions/checkout@v4
 
-      - name: Set up Terraform
-        uses: hashicorp/setup-terraform@v3
+#       - name: Set up Terraform
+#         uses: hashicorp/setup-terraform@v3
 
-      - name: Terraform Init
-        id: init
-        run: terraform init
-        working-directory: ./TerraformCode-Tier1-Apps
+#       - name: Terraform Init
+#         id: init
+#         run: terraform init
+#         working-directory: ./TerraformCode-Tier1-Apps
 
-      - name: Terraform Validate
-        id: validate
-        run: terraform validate
-        working-directory: ./TerraformCode-Tier1-Apps
+#       - name: Terraform Validate
+#         id: validate
+#         run: terraform validate
+#         working-directory: ./TerraformCode-Tier1-Apps
 
-      - name: Terraform Plan
-        id: plan
-        run: terraform plan
-        working-directory: ./TerraformCode-Tier1-Apps
+#       - name: Terraform Plan
+#         id: plan
+#         run: terraform plan
+#         working-directory: ./TerraformCode-Tier1-Apps
 
-      - name: Terraform Apply
-        id: apply
-        run: terraform apply -auto-approve
-        working-directory: ./TerraformCode-Tier1-Apps
+#       - name: Terraform Apply
+#         id: apply
+#         run: terraform apply -auto-approve
+#         working-directory: ./TerraformCode-Tier1-Apps
